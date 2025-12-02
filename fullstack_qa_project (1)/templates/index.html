@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Home - Q&A{% endblock %}
+{% block content %}
+<h1>Recent Questions</h1>
+{% if questions %}
+  <ul class="questions">
+  {% for q in questions %}
+    <li>
+      <a class="qtitle" href="{{ url_for('question', q_id=q['id']) }}">{{ q['title'] }}</a>
+      <div class="meta">by {{ q['username'] or 'Anonymous' }} • {{ q['created_at'] }} • {{ q['answers_count'] }} answers</div>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No questions yet. Be the first to <a href="{{ url_for('ask') }}">ask</a> one.</p>
+{% endif %}
+{% endblock %}

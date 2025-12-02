@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ask Question{% endblock %}
+{% block content %}
+<h2>Ask a Question</h2>
+<form method="post" class="form">
+  <label>Title<input name="title" required></label>
+  <label>Details<textarea name="body" rows="6"></textarea></label>
+  <button type="submit">Post Question</button>
+</form>
+{% endblock %}

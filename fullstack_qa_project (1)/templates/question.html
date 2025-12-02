@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ question['title'] }}{% endblock %}
+{% block content %}
+<article class="question-detail">
+  <h2>{{ question['title'] }}</h2>
+  <div class="meta">Posted by {{ question['username'] or 'Anonymous' }} • {{ question['created_at'] }}</div>
+  <p>{{ question['body'] }}</p>
+</article>
+<section class="answers">
+  <h3>Answers</h3>
+  {% if answers %}
+    <ul>
+    {% for a in answers %}
+      <li>
+        <div class="meta">by {{ a['username'] or 'Anonymous' }} • {{ a['created_at'] }}</div>
+        <p>{{ a['body'] }}</p>
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>No answers yet.</p>
+  {% endif %}
+  {% if session.username %}
+  <h4>Post an answer</h4>
+  <form method="post" class="form">
+    <label>Your answer<textarea name="body" rows="4" required></textarea></label>
+    <button type="submit">Submit Answer</button>
+  </form>
+  {% else %}
+    <p><a href="{{ url_for('login') }}">Login</a> to post an answer.</p>
+  {% endif %}
+</section>
+{% endblock %}
